@@ -11,7 +11,7 @@ const Services = () => {
 
   return (
     <div className={styles.container}>
-      <h2>Services & Tarifs</h2>
+      <h2 className={styles.title}>Services & Tarifs</h2>
       <div className={styles.cardContainer}>
         <div className={styles.price}>
           <ServiceCard
@@ -60,11 +60,11 @@ const Services = () => {
           />
         </div>
         <div className={styles.support}>
-          <div className={styles.titleSupport}>
+          <div className={styles.titleSupportContainer}>
             <div className={styles.icon}>
               <FontAwesomeIcon icon={faCirclePlus} />
             </div>
-            <h2>Support et maintenance</h2>
+            <h2 className={styles.titleSupport}>Support et maintenance</h2>
           </div>
           <div className={styles.description}>
             Des services complets pour garantir la sécurité, la performance et

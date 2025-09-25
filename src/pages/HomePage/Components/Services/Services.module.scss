@@ -8,9 +8,11 @@
   @include mixin.sm {
     margin-bottom: 20px;
   }
-  h2 {
+  .title {
     font-size: 2.5rem;
     text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
     @include mixin.xs {
       font-size: 2rem;
     }
@@ -32,18 +34,18 @@
     grid-auto-rows: auto;
     padding: 10px;
     & > :nth-child(3) {
-      grid-column: 1 / -1; // occupe une ligne
-      justify-self: center; // la centre
-      max-width: 50%; // optionnel : limite la largeur de la carte
+      grid-column: 1 / -1;
+      justify-self: center;
+      max-width: 50%;
     }
   }
   @include mixin.sm {
     grid-template-columns: 1fr;
     padding: 40px;
     & > :nth-child(3) {
-      grid-column: auto; // occupe une ligne
-      justify-self: stretch; // la centre
-      max-width: 100%; // optionnel : limite la largeur de la carte
+      grid-column: auto;
+      justify-self: stretch;
+      max-width: 100%;
     }
   }
   @include mixin.sm {
@@ -56,18 +58,20 @@
   border-top: 1px solid #006ea3;
   border-right: 1px solid #006ea3;
   margin-top: 20px;
-  .titleSupport {
+  .titleSupportContainer {
     color: #006ea3;
     display: flex;
     justify-content: center;
     @include mixin.sm {
       flex-direction: column;
     }
-    h2 {
+    .titleSupport {
       margin: 0;
       padding: 20px;
+      font-size: 2.5rem;
       @include mixin.sm {
         font-size: 1.7rem;
+        text-align: center;
       }
     }
     .icon {
