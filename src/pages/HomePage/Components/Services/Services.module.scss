@@ -151,5 +151,18 @@
 .btnContainer {
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin: 30px;
+}
+
+.hostingNote {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+  margin: 20px 0 30px;
+  font-style: italic;
+
+  @include mixin.sm {
+    font-size: 0.85rem;
+    margin: 15px 0 20px;
+  }
 }

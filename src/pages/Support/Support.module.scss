@@ -65,28 +65,26 @@ $border: rgba(255, 255, 255, 0.08);
   }
 }
 
+// ============ PLANS : Essentiel + Confort en 2 colonnes, Sérénité pleine largeur ============
 .plans {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
   width: 90%;
   margin: auto;
-  justify-content: space-between;
   margin-bottom: 100px;
   align-items: stretch;
+
+  @include mixin.sm {
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 0 15px;
+  }
+
   > .card {
-    flex: 1 1 480px;
-    min-width: 480px;
-    max-width: 800px;
-    margin: auto;
     min-height: 315px;
     @include mixin.md {
       min-height: 100%;
-    }
-    @include mixin.sm {
-      flex: 1 1 100%;
-      min-width: 100%;
     }
   }
 }
@@ -101,6 +99,11 @@ $border: rgba(255, 255, 255, 0.08);
     font-size: 20px;
     margin: 0;
   }
+}
+
+// Sérénité : occupe toute la largeur, sur la ligne suivante de la grille
+.cardFull {
+  grid-column: 1 / -1;
 }
 
 .cardHeader {
@@ -210,7 +213,10 @@ $border: rgba(255, 255, 255, 0.08);
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(110, 168, 255, 0.25);
-  transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition:
+    filter 140ms ease,
+    transform 140ms ease,
+    box-shadow 140ms ease;
   &:hover {
     filter: brightness(1.02);
     transform: translateY(-1px);
@@ -229,12 +235,11 @@ $border: rgba(255, 255, 255, 0.08);
 }
 
 .faq {
-  max-width: 920px;
-  position: relative;
-  margin: 0 20px;
+  width: 900px;
+  margin: auto;
   @include mixin.sm {
     max-width: 100%;
-    padding: 0 15px;
+    padding: 0 10px;
     margin: 0;
   }
   h2 {
@@ -285,4 +290,87 @@ $border: rgba(255, 255, 255, 0.08);
   margin-left: 14px;
   position: relative;
   top: -1px;
+}
+
+.cardFull {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 300px;
+  padding: 0;
+  overflow: hidden;
+
+  &::after {
+    position: absolute;
+    top: 32px;
+    bottom: 32px;
+    left: 50%;
+    width: 1px;
+    background: $primary;
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  @include mixin.sm {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+
+    &::after {
+      top: 50%;
+      right: 18px;
+      bottom: auto;
+      left: 18px;
+      width: auto;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.cardMain,
+.cardInfo {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+.cardMain {
+  padding: 32px 45px 32px 25px;
+}
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 25px 32px 45px;
+  border-left: none;
+  color: $muted;
+
+  h3 {
+    margin: 0 0 15px;
+    color: $text;
+    font-size: 1.35rem;
+  }
+
+  p {
+    margin: 0 0 15px;
+    line-height: 1.7;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@include mixin.sm {
+  .cardMain {
+    padding: 0 0 20px;
+  }
+
+  .cardInfo {
+    padding: 20px 0 0;
+  }
 }

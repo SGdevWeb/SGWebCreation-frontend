@@ -8,6 +8,7 @@
   flex-direction: column;
   text-align: center;
   padding: 5px;
+  position: relative;
 }
 
 .title {
@@ -27,20 +28,105 @@
   }
 }
 
+.prices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.priceContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
 .price {
   font-size: 60px;
-  margin-top: 20px;
+  line-height: 1;
   background-image: linear-gradient(to bottom, white, #006ea3);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  padding: 10px;
+  padding: 10px 10px 0;
 }
 
-.monthly {
-  font-size: 14px;
-  margin-bottom: 20px;
+.perMonth {
+  font-size: 18px;
   color: lightgray;
+  margin-top: 8px;
+}
+
+.detailsButton {
+  background: none;
+  border: none;
+  padding: 4px 12px;
+  cursor: pointer;
+  color: lightgray;
+  font-size: 14px;
+  text-decoration: underline;
+  transition: color 0.2s;
+  margin-top: 8px;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    outline: none;
+  }
+}
+
+.detailsTooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  min-width: 200px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #444;
+  text-align: left;
+
+  @include mixin.sm {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: 1px solid #eee;
+    margin-top: 12px;
+    background: #f9f9f9;
+  }
+
+  .total {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    font-weight: 700;
+    color: #006ea3;
+    text-align: center;
+  }
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: #888;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+.detailItem {
+  display: block;
+  white-space: nowrap;
 }
 
 .item {
