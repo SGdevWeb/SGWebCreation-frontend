@@ -197,10 +197,7 @@ function Form({ initialType = "" }) {
     formik.setFieldValue("otherSubject", "");
     formik.setFieldValue("deadline", "");
     formik.setFieldValue("otherDelay", "");
-
-    if (formRef.current) {
-      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    pendingScrollRef.current = value;
   };
 
   const selectedType = formik.values.type;
