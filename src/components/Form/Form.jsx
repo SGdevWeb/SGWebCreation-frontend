@@ -127,7 +127,7 @@ function Form({ initialType = "" }) {
         formElapsed: Date.now() - formStartedAtRef.current,
       };
 
-      const toastId = toast.loading("⏳ Envoi du message...");
+      const toastId = toast.loading("Envoi du message...");
 
       try {
         const response = await fetch(`${API_URL}/contact/${CLIENT_ID}`, {
@@ -143,7 +143,7 @@ function Form({ initialType = "" }) {
 
         if (response.ok) {
           toast.update(toastId, {
-            render: "✅ Message envoyé avec succès !",
+            render: "Message envoyé avec succès !",
             type: "success",
             isLoading: false,
             autoClose: 3000,
@@ -153,7 +153,7 @@ function Form({ initialType = "" }) {
           formStartedAtRef.current = Date.now();
         } else {
           toast.update(toastId, {
-            render: `❌ Erreur : ${result.error}`,
+            render: `Erreur : ${result.error}`,
             type: "error",
             isLoading: false,
             autoClose: 5000,
@@ -162,7 +162,7 @@ function Form({ initialType = "" }) {
       } catch (err) {
         console.error(err);
         toast.update(toastId, {
-          render: "❌ Erreur lors de l'envoi du formulaire",
+          render: "Erreur lors de l'envoi du formulaire",
           type: "error",
           isLoading: false,
           autoClose: 5000,
