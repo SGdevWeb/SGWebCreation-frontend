@@ -46,6 +46,7 @@ function Form({ initialType = "" }) {
   const contactCaptchaRef = useRef(null);
   const quoteCaptchaRef = useRef(null);
   const didInitRef = useRef(false);
+  const pendingScrollRef = useRef(null);
 
   const formik = useFormik({
     initialValues: {
@@ -91,15 +92,24 @@ function Form({ initialType = "" }) {
       formik.setFieldValue("subject", "");
       formik.setFieldValue("deadline", "");
     }
-    requestAnimationFrame(() => {
-      if (selectRef.current) {
-        selectRef.current.focus({ preventScroll: true });
-      }
-      if (formRef.current) {
-        formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
+    pendingScrollRef.current = type;
   }, [initialType, formik]);
+
+  useEffect(() => {
+    if (
+      !pendingScrollRef.current ||
+      formik.values.type !== pendingScrollRef.current
+    )
+      return;
+    pendingScrollRef.current = null;
+
+    if (selectRef.current) {
+      selectRef.current.focus({ preventScroll: true });
+    }
+    if (formRef.current) {
+      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [formik.values.type]);
 
   const handleVerify = async (token) => {
     const CLIENT_ID = import.meta.env.PUBLIC_CLIENT_ID;
