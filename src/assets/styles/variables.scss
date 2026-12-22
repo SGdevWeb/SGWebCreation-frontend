@@ -1,9 +1,3 @@
-:root {
-  --primary-color: #006ea3;
-  --secondary-color: #024567;
-  --font-family: "roboto", sans-serif;
-}
-
 $breakpoints: (
   "xs": 480px,
   // petits téléphones
@@ -13,5 +7,5 @@ $breakpoints: (
   // tablettes paysage / petits laptops
   "lg": 1280px,
   // écrans laptop standard
-  "xl": 1440px // grands écrans,,,
+  "xl": 1440px // grands écrans
 );

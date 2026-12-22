@@ -6,6 +6,9 @@ function Btn({
   fontSize,
   buttonStyle,
   variant = "primary",
+  type = "button",
+  disabled = false,
+  ...rest
 }) {
   const customStyle = {
     fontSize: fontSize,
@@ -16,9 +19,12 @@ function Btn({
 
   return (
     <button
+      type={type}
+      disabled={disabled}
       className={`${styles.btn} ${buttonClass}`}
       onClick={onClick}
       style={customStyle}
+      {...rest}
     >
       {children}
     </button>

@@ -1,13 +1,11 @@
 import styles from "./Header.module.scss";
-import { Link, NavLink } from "react-router-dom";
 import logo from "../../assets/logo.svg";
-import { HashLink } from "react-router-hash-link";
 import { useEffect, useState } from "react";
 import HeaderMenuMobile from "./HeaderMenuMobile/HeaderMenuMobile";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const Header = () => {
+const Header = ({ pathname = "" }) => {
   const [showHeaderMenuMobile, setShowHeaderMenuMobile] = useState(false);
 
   useEffect(() => {
@@ -23,48 +21,71 @@ const Header = () => {
     };
   }, [showHeaderMenuMobile]);
 
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const isActive = (href) => currentPath === href;
+
   return (
     <header className={`${styles.container} ${styles.animate}`}>
-      <Link className={styles.logo} to="/">
-        <img src={logo} alt="logo de l'entreprise SG Web Creation" />
-      </Link>
+      <a className={styles.logo} href="/">
+        <img src={logo.src} alt="logo de l'entreprise SG Web Creation" />
+      </a>
       <nav className={styles.nav}>
         <ul className={styles.headerMenu}>
           <li>
-            <NavLink to="/" className={styles.navLink}>
+            <a
+              href="/"
+              className={`${styles.navLink} ${isActive("/") ? styles.active : ""}`}
+              aria-current={isActive("/") ? "page" : undefined}
+            >
               Accueil
-            </NavLink>
+            </a>
           </li>
           <li>
-            <HashLink smooth to="/#services" className={styles.navLink}>
+            <a href="/#services" className={styles.navLink}>
               Services
-            </HashLink>
+            </a>
           </li>
           <li>
-            <NavLink to="/support" className={styles.navLink}>
+            <a
+              href="/support"
+              className={`${styles.navLink} ${isActive("/support") ? styles.active : ""}`}
+              aria-current={isActive("/support") ? "page" : undefined}
+            >
               Support
-            </NavLink>
+            </a>
           </li>
           <li>
-            <NavLink to="/contact" className={styles.navLink}>
+            <a
+              href="/contact"
+              className={`${styles.navLink} ${isActive("/contact") ? styles.active : ""}`}
+              aria-current={isActive("/contact") ? "page" : undefined}
+            >
               Contact
-            </NavLink>
+            </a>
           </li>
         </ul>
-        <FontAwesomeIcon
-          icon={showHeaderMenuMobile ? faXmark : faBars}
+        <button
+          type="button"
           className={styles.headerMenuMobileIcon}
+          aria-label={
+            showHeaderMenuMobile
+              ? "Fermer le menu de navigation"
+              : "Ouvrir le menu de navigation"
+          }
+          aria-expanded={showHeaderMenuMobile}
           onClick={() => setShowHeaderMenuMobile(!showHeaderMenuMobile)}
-        />
+        >
+          <FontAwesomeIcon icon={showHeaderMenuMobile ? faXmark : faBars} />
+        </button>
 
         <HeaderMenuMobile
           showHeaderMenuMobile={showHeaderMenuMobile}
           setShowHeaderMenuMobile={setShowHeaderMenuMobile}
         />
       </nav>
-      <Link to="/contact?type=quote" className={styles.quotationButton}>
-        <button>Demander un devis</button>
-      </Link>
+      <a href="/contact?type=quote" className={styles.quotationButton}>
+        Demander un devis
+      </a>
     </header>
   );
 };

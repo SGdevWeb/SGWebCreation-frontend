@@ -27,3 +27,6 @@ dist-ssr
 .env
 commits.txt
 .env.production
+
+# Astro
+.astro/

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import InputCustom from "../InputCustom/InputCustom";
 import SelectCustom from "../SelectCustom/SelectCustom";
 import styles from "./Form.module.scss";
 import Btn from "../Btn/Btn";
 import { useFormik } from "formik";
 import { contactFormSchema } from "../../ValidationSchemas/contactFormSchema";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 
 const subjectOptionsContact = [
@@ -41,36 +41,18 @@ const delayOptions = [
 ];
 
 function Form({ initialType = "" }) {
-  const [selectedSubject, setSelectedSubject] = useState(
-    subjectOptionsContact[0]
-  );
-  const [selectedType, setSelectedType] = useState(initialType);
-  const [selectedDelay, setSelectedDelay] = useState("");
   const formRef = useRef(null);
   const selectRef = useRef(null);
   const contactCaptchaRef = useRef(null);
   const quoteCaptchaRef = useRef(null);
-
-  useEffect(() => {
-    if (initialType) {
-      setSelectedType(initialType);
-      formik.setFieldValue("type", initialType);
-
-      if (formRef.current) {
-        formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      if (selectRef.current) {
-        selectRef.current.focus();
-      }
-    }
-  }, [initialType]);
+  const didInitRef = useRef(false);
 
   const formik = useFormik({
     initialValues: {
       lastName: "",
       firstName: "",
       email: "",
-      type: "",
+      type: initialType || "",
       companyName: "",
       projectType: "",
       projectDescription: "",
@@ -82,11 +64,11 @@ function Form({ initialType = "" }) {
       contactMessage: "",
     },
     validationSchema: contactFormSchema,
-    onSubmit: async (_, { setSubmitting }) => {
+    onSubmit: async (values, { setSubmitting }) => {
       try {
-        if (selectedType === "contact") {
+        if (values.type === "contact") {
           await contactCaptchaRef.current.execute();
-        } else if (selectedType === "quote") {
+        } else if (values.type === "quote") {
           await quoteCaptchaRef.current.execute();
         }
       } catch (err) {
@@ -96,11 +78,35 @@ function Form({ initialType = "" }) {
     },
   });
 
+  useEffect(() => {
+    if (didInitRef.current) return;
+
+    const urlType = new URLSearchParams(window.location.search).get("type");
+    const type = initialType || urlType;
+    if (!type) return;
+
+    didInitRef.current = true;
+    if (!initialType) {
+      formik.setFieldValue("type", type);
+      formik.setFieldValue("subject", "");
+      formik.setFieldValue("deadline", "");
+    }
+    requestAnimationFrame(() => {
+      if (selectRef.current) {
+        selectRef.current.focus({ preventScroll: true });
+      }
+      if (formRef.current) {
+        formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }, [initialType, formik]);
+
   const handleVerify = async (token) => {
-    const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
-    const API_KEY = import.meta.env.VITE_API_KEY;
-    const API_URL = import.meta.env.VITE_API_URL;
+    const CLIENT_ID = import.meta.env.PUBLIC_CLIENT_ID;
+    const API_KEY = import.meta.env.PUBLIC_API_KEY;
+    const API_URL = import.meta.env.PUBLIC_API_URL;
     const values = formik.values;
+    const requestType = values.type;
 
     const subjectString =
       values.subject === "other"
@@ -124,7 +130,7 @@ function Form({ initialType = "" }) {
       name: `${values.firstName} ${values.lastName}`,
       email: values.email,
       message:
-        values.type === "quote"
+        requestType === "quote"
           ? `Entreprise: ${values.companyName}\nProjet: ${projectLabel}\nDescription: ${values.projectDescription}\nBudget: ${budgetValue} euros\nDélai: ${delayLabel}`
           : `Sujet: ${subjectString}\nMessage:\n${values.contactMessage}`,
       hcaptchaToken: token,
@@ -170,20 +176,24 @@ function Form({ initialType = "" }) {
       });
     } finally {
       formik.setSubmitting(false);
-      if (selectedType === "contact") contactCaptchaRef.current.resetCaptcha();
-      else if (selectedType === "quote") quoteCaptchaRef.current.resetCaptcha();
+      if (requestType === "contact") contactCaptchaRef.current?.resetCaptcha();
+      else if (requestType === "quote") quoteCaptchaRef.current?.resetCaptcha();
     }
   };
 
   const handleTypeChange = (value) => {
-    setSelectedType(value);
-    setSelectedSubject("");
-    setSelectedDelay("");
+    formik.setFieldValue("type", value);
+    formik.setFieldValue("subject", "");
+    formik.setFieldValue("otherSubject", "");
+    formik.setFieldValue("deadline", "");
+    formik.setFieldValue("otherDelay", "");
 
     if (formRef.current) {
       formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const selectedType = formik.values.type;
 
   return (
     <div className={styles.container}>
@@ -220,6 +230,7 @@ function Form({ initialType = "" }) {
           <InputCustom
             id="email"
             name="email"
+            type="email"
             placeholder="Email"
             style={{ marginTop: "15px" }}
             value={formik.values.email}
@@ -237,20 +248,13 @@ function Form({ initialType = "" }) {
             name="type"
             options={typeOptions}
             value={selectedType || ""}
-            onChange={(e) => {
-              const selectedOption = e.target.value;
-              formik.setFieldValue("type", selectedOption);
-              handleTypeChange(selectedOption);
-              if (formRef.current) {
-                formRef.current.scrollIntoView({
-                  behavior: "smooth",
-                  block: "start",
-                });
-              }
-            }}
+            onChange={(e) => handleTypeChange(e.target.value)}
             onBlur={() => formik.setFieldTouched("type", true)}
             style={{ marginTop: "15px" }}
           />
+          {formik.touched.type && formik.errors.type && (
+            <div className={styles.error}>{formik.errors.type}</div>
+          )}
         </div>
 
         {selectedType === "quote" && (
@@ -322,10 +326,7 @@ function Form({ initialType = "" }) {
               name="deadline"
               options={delayOptions}
               value={formik.values.deadline || ""}
-              onChange={(e) => {
-                setSelectedDelay(e.target.value);
-                formik.handleChange(e);
-              }}
+              onChange={formik.handleChange}
               onBlur={() => formik.setFieldTouched("deadline", true)}
               style={{ marginTop: "15px", width: "100%", color: "white" }}
             />
@@ -333,7 +334,7 @@ function Form({ initialType = "" }) {
               <div className={styles.error}>{formik.errors.deadline}</div>
             )}
 
-            {selectedDelay === "other" && (
+            {formik.values.deadline === "other" && (
               <InputCustom
                 id="otherDelay"
                 name="otherDelay"
@@ -351,7 +352,7 @@ function Form({ initialType = "" }) {
             )}
 
             <HCaptcha
-              sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY}
+              sitekey={import.meta.env.PUBLIC_HCAPTCHA_SITEKEY}
               size="invisible"
               ref={quoteCaptchaRef}
               onVerify={handleVerify}
@@ -387,17 +388,14 @@ function Form({ initialType = "" }) {
               name="subject"
               options={subjectOptionsContact}
               value={formik.values.subject || ""}
-              onChange={(e) => {
-                setSelectedSubject(e.target.value);
-                formik.handleChange(e);
-              }}
+              onChange={formik.handleChange}
               onBlur={() => formik.setFieldTouched("subject", true)}
               style={{ marginTop: "15px" }}
             />
             {formik.touched.subject && formik.errors.subject && (
               <div className={styles.error}>{formik.errors.subject}</div>
             )}
-            {selectedSubject === "other" && (
+            {formik.values.subject === "other" && (
               <div>
                 <InputCustom
                   id="otherSubject"
@@ -439,7 +437,7 @@ function Form({ initialType = "" }) {
             )}
 
             <HCaptcha
-              sitekey={import.meta.env.VITE_HCAPTCHA_SITEKEY}
+              sitekey={import.meta.env.PUBLIC_HCAPTCHA_SITEKEY}
               size="invisible"
               ref={contactCaptchaRef}
               onVerify={handleVerify}
@@ -468,6 +466,16 @@ function Form({ initialType = "" }) {
           </div>
         )}
       </form>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="colored"
+      />
     </div>
   );
 }

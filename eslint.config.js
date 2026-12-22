@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist"] },
+  { ignores: ["dist", ".astro"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
@@ -34,10 +34,7 @@ export default [
         { allowConstantExport: true },
       ],
       "react/prop-types": "off",
-    },
-    env: {
-      browser: true,
-      node: true,
+      "react/no-unescaped-entities": "off",
     },
   },
 ];

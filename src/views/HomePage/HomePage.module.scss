@@ -1,0 +1,8 @@
+@use "../../assets/styles/mixin.scss" as mixin;
+
+.container {
+  margin-top: 90px;
+  @include mixin.md {
+    margin-top: 50px;
+  }
+}

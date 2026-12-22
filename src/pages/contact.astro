@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../views/Contact/Contact";
+
+const typeFromUrl = Astro.url.searchParams.get("type") ?? "";
+---
+
+<Layout title="Contact - SG Web Creation">
+  <Contact client:load typeFromUrl={typeFromUrl} />
+</Layout>

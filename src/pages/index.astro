@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AnimatedIntro from "../components/AnimatedIntro/AnimatedIntro";
+import HomeBanner from "../views/HomePage/Components/HomeBanner/HomeBanner";
+import Benefits from "../views/HomePage/Components/Benefits/Benefits";
+import Services from "../views/HomePage/Components/Services/Services";
+import Achievements from "../views/HomePage/Components/Achievements/Achievements";
+import ScrollTopButton from "../components/ScrollTopButton/ScrollTopButton";
+import styles from "../views/HomePage/HomePage.module.scss";
+---
+
+<Layout>
+  <AnimatedIntro client:load />
+  <div class={styles.container}>
+    <section>
+      <HomeBanner client:load />
+    </section>
+    <section>
+      <Benefits client:visible />
+    </section>
+    <section id="services">
+      <Services client:visible />
+    </section>
+    <section id="achievements">
+      <Achievements />
+    </section>
+    <ScrollTopButton client:idle />
+  </div>
+</Layout>

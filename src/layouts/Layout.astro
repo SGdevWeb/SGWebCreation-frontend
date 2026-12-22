@@ -1,0 +1,37 @@
+---
+import "../assets/styles/index.scss";
+import Header from "../components/Header/Header";
+import Footer from "../components/Footer/Footer";
+import logo from "../assets/logo.svg";
+import styles from "../components/Layout/Layout.module.scss";
+
+const {
+  title = "SG Web Creation",
+  description = "SG Web Creation : création de sites web professionnels, landing-pages, sites vitrines et sites dynamiques. Support et maintenance inclus.",
+} = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href={logo.src} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class={styles.page}>
+      <Header client:load pathname={pathname} />
+      <main class={styles.content}>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

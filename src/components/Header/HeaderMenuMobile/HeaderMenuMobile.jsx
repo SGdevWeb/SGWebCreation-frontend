@@ -1,10 +1,8 @@
-import { Link } from "react-router-dom";
 import styles from "./HeaderMenuMobile.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { HashLink } from "react-router-hash-link";
 import { useEffect, useState } from "react";
-import Btn from "../../Btn/Btn";
+import btnStyles from "../../Btn/Btn.module.scss";
 
 const HeaderMenuMobile = ({
   showHeaderMenuMobile,
@@ -24,7 +22,7 @@ const HeaderMenuMobile = ({
       const timer = setTimeout(() => setIsVisible(false), 400);
       return () => clearTimeout(timer);
     }
-  }, [showHeaderMenuMobile]);
+  }, [showHeaderMenuMobile, isVisible]);
 
   if (!isVisible) return null;
 
@@ -35,18 +33,22 @@ const HeaderMenuMobile = ({
       }`}
     >
       <div className={styles.icons}>
-        <Link
+        <a
           onClick={() => setShowHeaderMenuMobile(false)}
           className={styles.home}
-          to="/"
+          href="/"
+          aria-label="Accueil"
         >
           <FontAwesomeIcon icon={faHouse} />
-        </Link>
-        <FontAwesomeIcon
-          icon={faXmark}
+        </a>
+        <button
+          type="button"
           className={styles.xmark}
           onClick={() => setShowHeaderMenuMobile(false)}
-        />
+          aria-label="Fermer le menu de navigation"
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
       </div>
 
       <ul className={styles.menuMobile}>
@@ -54,48 +56,50 @@ const HeaderMenuMobile = ({
           onClick={() => setShowHeaderMenuMobile(false)}
           className={styles.menuMobileListItem}
         >
-          <Link className={styles.link} to="/">
+          <a className={styles.link} href="/">
             Accueil
-          </Link>
+          </a>
         </li>
         <li
           onClick={() => setShowHeaderMenuMobile(false)}
           className={styles.menuMobileListItem}
         >
-          <HashLink className={styles.link} to="/#services">
+          <a className={styles.link} href="/#services">
             Services
-          </HashLink>
+          </a>
         </li>
         <li
           onClick={() => setShowHeaderMenuMobile(false)}
           className={styles.menuMobileListItem}
         >
-          <Link className={styles.link} to="/support">
+          <a className={styles.link} href="/support">
             Support
-          </Link>
+          </a>
         </li>
         <li
           onClick={() => setShowHeaderMenuMobile(false)}
           className={styles.menuMobileListItem}
         >
-          <Link className={styles.link} to="/Contact">
+          <a className={styles.link} href="/contact">
             Contact
-          </Link>
+          </a>
         </li>
         <li>
-          <Link className={styles.btnContainer} to="/contact?type=quote">
-            <Btn
-              buttonStyle={{
+          <div className={styles.btnContainer}>
+            <a
+              className={`${btnStyles.btn} ${btnStyles.primary}`}
+              href="/contact?type=quote"
+              onClick={() => setShowHeaderMenuMobile(false)}
+              style={{
                 width: "100%",
                 borderRadius: "5px",
                 fontSize: "1.2rem",
                 height: "50px",
               }}
-              onClick={() => setShowHeaderMenuMobile(false)}
             >
               Demander un devis
-            </Btn>
-          </Link>
+            </a>
+          </div>
         </li>
       </ul>
     </div>

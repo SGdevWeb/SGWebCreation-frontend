@@ -1,31 +1,32 @@
+@use "sass:map";
 @use "./variables.scss" as *;
 
 @mixin xs {
-  @media (max-width: 480px) {
+  @media (max-width: map.get($breakpoints, "xs")) {
     @content;
   }
 }
 
 @mixin sm {
-  @media (max-width: 768px) {
+  @media (max-width: map.get($breakpoints, "sm")) {
     @content;
   }
 }
 
 @mixin md {
-  @media (max-width: 1024px) {
+  @media (max-width: map.get($breakpoints, "md")) {
     @content;
   }
 }
 
 @mixin lg {
-  @media (max-width: 1280px) {
+  @media (max-width: map.get($breakpoints, "lg")) {
     @content;
   }
 }
 
 @mixin xl {
-  @media (max-width: 1440px) {
+  @media (max-width: map.get($breakpoints, "xl")) {
     @content;
   }
 }

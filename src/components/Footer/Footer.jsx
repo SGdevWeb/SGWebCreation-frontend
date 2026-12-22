@@ -1,7 +1,6 @@
 import { faCopyright, faEnvelope } from "@fortawesome/free-regular-svg-icons";
 import styles from "./Footer.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link } from "react-router-dom";
 import { faSquarePhone } from "@fortawesome/free-solid-svg-icons";
 
 const Footer = () => {
@@ -20,8 +19,8 @@ const Footer = () => {
           <a href="tel:+33604157813" className={styles.icon}>
             <FontAwesomeIcon icon={faSquarePhone} size="2x" />
           </a>
-          <Link to="/a-propos">A propos</Link>
-          <Link to="/legal">Mentions légales</Link>
+          <a href="/a-propos">A propos</a>
+          <a href="/legal">Mentions légales</a>
         </div>
       </div>
     </footer>

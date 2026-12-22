@@ -47,7 +47,7 @@ export const contactFormSchema = Yup.object().shape({
     otherwise: (schema) => schema.notRequired(),
   }),
   otherSubject: Yup.string().when(["type", "subject"], {
-    is: (type, subject) => type === "contact" && subject?.value === "other",
+    is: (type, subject) => type === "contact" && subject === "other",
     then: (schema) => schema.required("Précise le sujet, s'il vous plaît"),
     otherwise: (schema) => schema.notRequired(),
   }),
