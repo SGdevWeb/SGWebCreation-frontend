@@ -1,18 +1,19 @@
 .selectCustom {
-  border: none;
-  background-color: rgba(2, 69, 103, 0.5);
-  padding: 10px;
-  height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: white;
+  padding: 10px 12px;
+  height: 44px;
   width: 100%;
   font-size: 1rem;
-  color: white;
-  margin-right: 20px;
-  &::placeholder {
-    color: rgba(255, 255, 255, 1);
-  }
+  color: #0f172a;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   &:focus {
     outline: none;
-    background-color: rgba(2, 69, 103, 0.8);
-    color: #fff;
+    border-color: #006ea3;
+    box-shadow: 0 0 0 3px rgba(0, 110, 163, 0.15);
   }
 }

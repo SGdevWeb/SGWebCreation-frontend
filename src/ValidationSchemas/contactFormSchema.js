@@ -27,9 +27,14 @@ export const contactFormSchema = Yup.object().shape({
   }),
   budget: Yup.string().when("type", {
     is: "quote",
+    then: (schema) => schema.required("Un budget estimé nous aiderait 😉"),
+    otherwise: (schema) => schema.notRequired(),
+  }),
+  budgetCustom: Yup.string().when(["type", "budget"], {
+    is: (type, budget) => type === "quote" && budget === "custom",
     then: (schema) =>
       schema
-        .required("Un budget estimé nous aiderait 😉")
+        .required("Indiquez votre budget estimé")
         .matches(/^\d+$/, "Le budget doit être uniquement en chiffres"),
     otherwise: (schema) => schema.notRequired(),
   }),

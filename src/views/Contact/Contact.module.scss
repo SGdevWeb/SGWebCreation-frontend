@@ -3,115 +3,257 @@
 .container {
   min-height: calc(100vh - 90px - 92px);
   color: black;
-  padding-bottom: 50px;
+  padding-bottom: 60px;
   &::before {
     content: "";
     position: fixed;
     inset: 0;
-    background-color: #dfe7ec;
-    background-image: url("../../assets/contactBackground.webp");
-    background-size: cover;
-    background-position: center;
+    background:
+      radial-gradient(
+        1100px 550px at 8% -15%,
+        rgba(0, 110, 163, 0.16),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 105% 15%,
+        rgba(2, 69, 103, 0.14),
+        transparent 55%
+      ),
+      radial-gradient(
+        700px 700px at 50% 110%,
+        rgba(0, 110, 163, 0.1),
+        transparent 60%
+      ),
+      linear-gradient(165deg, #f4f8fb 0%, #e3ecf2 45%, #d2e0ea 100%);
     z-index: -1;
     pointer-events: none;
   }
   @include mixin.sm {
-    padding-bottom: 0;
+    padding-bottom: 30px;
   }
 }
 
-.content {
-  width: 1200px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  font-size: 1.2rem;
-  line-height: 2;
+.header {
+  max-width: 820px;
   margin: auto;
-  @include mixin.lg {
-    width: 100%;
+  padding: 56px 20px 36px;
+  text-align: center;
+  @include mixin.sm {
+    padding-top: 36px;
   }
-  h2 {
-    font-size: 2rem;
-  }
-  p {
-    margin: 20px 0;
-    text-align: center;
-  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(0, 110, 163, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  color: #024567;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
 }
 
 .title {
+  margin: 18px 0 0;
   font-size: 3rem;
   background-image: linear-gradient(to right, black, #006ea3);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   @include mixin.md {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
   @include mixin.sm {
-    font-size: 1.6rem;
-    background-image: none;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: initial;
-    background-color: black;
-    color: var(--primary-color);
-    padding: 20px;
-    width: 100%;
-    margin: 0;
-    text-align: center;
+    font-size: 1.8rem;
   }
 }
 
-.column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: auto;
-  padding: 20px;
-  max-width: 700px;
-  background-color: rgba(255, 255, 255, 0.1);
-  @include mixin.lg {
-    background-color: rgba(255, 255, 255, 0.4);
-  }
+.subtitle {
+  margin: 14px 0 0;
+  color: #334155;
+  font-size: 1.15rem;
+  line-height: 1.6;
   @include mixin.sm {
-    max-width: 100%;
-    font-size: 1.1rem;
-    padding: 20px 40px;
-  }
-  @include mixin.xs {
     font-size: 1rem;
-    padding: 20px 10px;
-  }
-  .columnTitle {
-    @include mixin.sm {
-      font-size: 1.4rem;
-    }
-    @include mixin.xs {
-      font-size: 1.3rem;
-      margin: 0;
-    }
   }
 }
 
-.puces {
-  width: 100%;
-  margin-left: 20px;
-  .icon {
-    margin-left: 20px;
-    margin-right: 10px;
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  span,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #024567;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a {
     color: #006ea3;
+    &:hover {
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      outline: 2px solid #006ea3;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
   }
 }
 
-.form {
-  width: 700px;
-  background-color: rgba(2, 69, 103, 0.3);
-  padding: 50px;
+.grid {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  @include mixin.md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infos {
+  align-self: start;
+  padding: 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 40px rgba(2, 69, 103, 0.12);
+  h2 {
+    margin: 0 0 8px;
+    color: #024567;
+    font-size: 1.4rem;
+  }
+}
+
+.intro {
+  margin: 0;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.benefits {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-top: 1px solid rgba(0, 110, 163, 0.12);
+    strong {
+      display: block;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+    span {
+      display: block;
+      margin-top: 2px;
+      color: #475569;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+  }
+}
+
+.icon {
+  width: 20px;
+  margin-top: 3px;
+  color: #006ea3;
+  text-align: center;
+}
+
+.formCard {
+  padding: 40px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 18px 40px rgba(2, 69, 103, 0.12);
   @include mixin.sm {
-    width: 100%;
+    padding: 24px 18px;
   }
-  @include mixin.xs {
-    padding: 20px;
+}
+
+.formTitle {
+  margin: 0 0 22px;
+  color: #024567;
+  font-size: 1.5rem;
+}
+
+.steps {
+  max-width: 1200px;
+  margin: 36px auto 0;
+  padding: 0 20px;
+}
+
+.stepsTitle {
+  margin: 0 0 20px;
+  color: #024567;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  @include mixin.md {
+    grid-template-columns: 1fr;
   }
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  h3 {
+    margin: 0 0 4px;
+    color: #0f172a;
+    font-size: 1.05rem;
+  }
+  p {
+    margin: 0;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+}
+
+.stepNum {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #006ea3, #024567);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
