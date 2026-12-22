@@ -4,7 +4,6 @@
   width: 100%;
   background-color: white;
   color: black;
-  width: 100%;
   margin: auto;
   padding-top: 60px;
   padding-bottom: 100px;
@@ -45,88 +44,309 @@
   }
 }
 
-.row {
-  display: flex;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
   max-width: 1200px;
-  justify-content: space-between;
-  margin: auto;
+  margin: 0 auto;
   @include mixin.lg {
     margin: 0 20px;
   }
   @include mixin.md {
-    margin: 0 20px;
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
   @include mixin.sm {
-    flex-direction: column;
+    margin: 0 15px;
   }
 }
 
-.imageContainer {
-  flex: 0 0 700px;
-  aspect-ratio: 16 / 9;
+.card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-
-  @include mixin.lg {
-    flex: 0 0 50%;
-    height: 400px;
-  }
-
-  @include mixin.md {
-    flex: 0 0 400px;
-    height: auto;
-  }
-
-  @include mixin.sm {
-    flex: 1 1 auto; // Reprend la fluidité
-    width: 100%;
+  border: 1px solid rgba(0, 110, 163, 0.14);
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 18px 40px rgba(2, 69, 103, 0.1);
+  transition: box-shadow 0.35s ease;
+  &:hover {
+    box-shadow: 0 26px 55px rgba(2, 69, 103, 0.18);
   }
 }
 
-.image {
-  cursor: pointer;
+.tagsBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(0, 110, 163, 0.12);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 110, 163, 0.1),
+    rgba(0, 110, 163, 0.03)
+  );
+  @include mixin.sm {
+    padding: 11px 14px;
+  }
+  span {
+    padding: 4px 11px;
+    border: 1px solid rgba(0, 110, 163, 0.22);
+    border-radius: 999px;
+    background: white;
+    color: #024567;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b1622, #0b3349);
+}
+
+.mediaImg {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
-.description {
-  margin-left: 50px;
-  @include mixin.md {
-    margin-left: 30px;
+.mediaBartime {
+  background: linear-gradient(135deg, #0b1622, #0b3349);
+}
+
+.carousel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slideShot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 48px 40px;
+  @include mixin.sm {
+    gap: 16px;
+    padding: 14px 40px 34px;
+  }
+}
+
+.phone {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid #0a121c;
+  border-radius: 18px;
+  background: #0a121c;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+  img {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+}
+
+.phoneOffset {
+  transform: translateY(10px);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(11, 22, 34, 0.55);
+  backdrop-filter: blur(6px);
+  color: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 110, 163, 0.85);
+  }
+  &:focus-visible {
+    outline: 2px solid #8ed4f7;
+    outline-offset: 2px;
   }
   @include mixin.sm {
-    margin-left: 0;
-    margin-top: 20px;
+    width: 32px;
+    height: 32px;
   }
+}
 
-  h2 {
-    font-size: 2rem;
-    border-bottom: none;
-    margin-left: 0;
-    background-image: linear-gradient(to right, #006ea3, black);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    @include mixin.md {
-      margin-top: 0;
-      font-size: 1.5rem;
-    }
-    @include mixin.sm {
-      font-size: 1.2rem;
-    }
+.arrowPrev {
+  left: 12px;
+}
+
+.arrowNext {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(11, 22, 34, 0.55);
+  backdrop-filter: blur(6px);
+  transform: translateX(-50%);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+  &:hover {
+    background: rgba(255, 255, 255, 0.85);
   }
-  p {
-    font-size: 1.4rem;
-    line-height: 1.5;
-    @include mixin.lg {
-      font-size: 1.3rem;
-    }
-    @include mixin.md {
-      margin-top: 0;
-      font-size: 1.2rem;
-      text-align: justify;
-    }
-    @include mixin.sm {
-      font-size: 1rem;
-    }
+  &:focus-visible {
+    outline: 2px solid #8ed4f7;
+    outline-offset: 2px;
+  }
+}
+
+.dotActive {
+  width: 22px;
+  background: #8ed4f7;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 26px 28px 28px;
+  border-top: 1px solid rgba(0, 110, 163, 0.16);
+  @include mixin.sm {
+    padding: 20px 18px 22px;
+  }
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  border: 0;
+  font-size: 1.9rem;
+  background-image: linear-gradient(to right, #006ea3, black);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  @include mixin.sm {
+    font-size: 1.5rem;
+  }
+}
+
+.cardTagline {
+  margin: 0 0 8px;
+  color: #006ea3;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.cardText {
+  margin: 0 0 18px;
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #006ea3, #024567);
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 110, 163, 0.3);
+  }
+  &:focus-visible {
+    outline: 2px solid #006ea3;
+    outline-offset: 2px;
+  }
+}
+
+.btnGhost {
+  border-color: rgba(0, 110, 163, 0.25);
+  background: rgba(0, 110, 163, 0.08);
+  color: #024567;
+  &:hover {
+    background: rgba(0, 110, 163, 0.15);
+    box-shadow: none;
   }
 }
