@@ -1,16 +1,15 @@
 @use "../../../assets/styles/mixin.scss" as mixin;
 
 .menuMobileContainer {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   width: 500px;
-  height: 100vh;
   background-color: var(--secondary-color);
   transition: transform 0.4s ease;
   transform: translateX(100%); // caché à droite par défaut
-  z-index: 10;
+  z-index: 1000;
   overflow-y: auto;
   @include mixin.md {
     width: 100%;
@@ -24,7 +23,6 @@
 .menuMobileContainer.closed {
   transform: translateX(100%); // retourne à droite
 }
-
 .icons {
   display: flex;
   justify-content: space-between;

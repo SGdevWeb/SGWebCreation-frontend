@@ -2,6 +2,7 @@ import styles from "./HeaderMenuMobile.module.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import btnStyles from "../../Btn/Btn.module.scss";
 
 const HeaderMenuMobile = ({
@@ -26,10 +27,10 @@ const HeaderMenuMobile = ({
 
   if (!isVisible) return null;
 
-  return (
+  return createPortal(
     <div
       className={`${styles.menuMobileContainer} ${
-        isOpen ? styles.open : styles.close
+        isOpen ? styles.open : styles.closed
       }`}
     >
       <div className={styles.icons}>
@@ -102,7 +103,8 @@ const HeaderMenuMobile = ({
           </div>
         </li>
       </ul>
-    </div>
+    </div>,
+    document.body
   );
 };
 
